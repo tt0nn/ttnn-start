@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TT°NN bench: start here</title>
+<style>
+@font-face{font-family:"Jost";font-weight:400 900;font-display:swap;src:url(fonts/Jost.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:800;font-display:swap;src:url(fonts/Unbounded.woff2) format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-display:swap;src:url(fonts/ShareTechMono-Regular.woff2) format("woff2")}
+:root{--field:#F2C3BE;--bone:#F7F2E6;--ink:#1E2426;--orange:#E8743B;--teal:#2D6E6A;--rose:#C98A8C;--amber:#F2B25C;--mint:#7FE3D4;--soft:#5d6466}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.5 "Jost","Avenir Next","Helvetica Neue",sans-serif}
+.bars i{display:block;height:8px}.bars i:nth-child(1){background:var(--orange)}.bars i:nth-child(2){background:var(--rose)}.bars i:nth-child(3){background:var(--teal)}
+.bars.flip{transform:scaleY(-1)}
+header{background:var(--ink);color:var(--bone);text-align:center}
+header .w{padding:34px 16px 28px}
+.tt{font-family:"Unbounded","Jost",sans-serif;font-weight:800;font-size:clamp(44px,11vw,76px);line-height:1;display:flex;justify-content:center;align-items:center;gap:.09em}
+.tt s{display:block;width:.36em;height:.36em;border:.105em solid currentColor;border-radius:50%}
+.bn{font-family:"Unbounded","Jost",sans-serif;font-weight:800;font-size:clamp(21px,5.3vw,36px);letter-spacing:.34em;text-indent:.34em;line-height:1;margin-top:.12em}
+main{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font-family:"Unbounded","Jost",sans-serif;font-weight:800;font-size:clamp(28px,6.4vw,42px);line-height:1.1;margin:6px 0 10px}
+.lead{font-size:1.13em;line-height:1.4;margin:0 0 22px;max-width:36em}
+.card{background:var(--bone);border:3px solid var(--ink);border-radius:13px;padding:18px 20px;margin:0 0 18px}
+h2{font-weight:800;font-size:1.42em;line-height:1.2;margin:0 0 10px;display:flex;align-items:center;gap:13px}
+h2 .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange);font-weight:800;font-size:20px;display:grid;place-items:center;border:3px solid var(--ink)}
+h2 .n.t{background:var(--teal);color:var(--bone)} h2 .n.r{background:var(--rose)} h2 .n.a{background:var(--amber)}
+p{margin:0 0 10px} b{font-weight:700}
+ol{list-style:none;padding:0;margin:0 0 6px;counter-reset:s}
+ol>li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:9px}
+ol>li:before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--ink);color:var(--bone);font-weight:700;font-size:14px;display:grid;place-items:center}
+.go{display:block;width:100%;text-align:center;text-decoration:none;background:var(--orange);color:var(--ink);border:3px solid var(--ink);border-radius:11px;padding:15px 12px 13px;font-weight:800;font-size:1.5em;line-height:1.1;text-transform:lowercase;letter-spacing:.02em;margin:4px 0 10px;cursor:pointer;font-family:inherit}
+.go small{display:block;font:13px "Share Tech Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;margin-top:5px;font-weight:400}
+.go.dark{background:var(--ink);color:var(--bone);font-size:1.15em}
+.go:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.well{background:var(--ink);color:var(--bone);border-radius:11px;padding:14px 18px;margin:0 0 18px}
+.well b{color:var(--mint)}
+.addr{font:1.05em "Share Tech Mono",ui-monospace,Menlo,monospace;color:var(--amber);word-break:break-all}
+.tip{background:var(--field);border-left:9px solid var(--rose);border-radius:9px;padding:11px 15px;margin:10px 0 4px}
+.key{font:.86em "Share Tech Mono",ui-monospace,Menlo,monospace;background:var(--ink);color:var(--mint);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.btn{display:inline-block;background:var(--ink);color:var(--bone);font-weight:700;border-radius:6px;padding:0 8px;font-size:.92em;text-transform:lowercase;letter-spacing:.03em}
+.btn.o{background:var(--orange);color:var(--ink)}
+.shot{border:3px solid var(--ink);border-radius:11px;overflow:hidden;margin:12px 0 6px;background:var(--field)}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:.86em;color:var(--soft);margin:0 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dev{border:3px solid var(--ink);border-radius:11px;padding:12px 14px;background:#fff8}
+.dev h3{margin:0 0 4px;font-size:1.06em;font-weight:800}
+.dev p{margin:0}
+a{color:var(--teal);font-weight:700}
+footer{font:13px "Share Tech Mono",ui-monospace,Menlo,monospace;color:var(--ink);opacity:.75;text-align:center;margin-top:26px;letter-spacing:.04em}
+[hidden]{display:none!important}
+@media (max-width:620px){.two{grid-template-columns:1fr}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="bars"><i></i><i></i><i></i></div><div class="w"><div class="tt" role="img" aria-label="TT°NN">TT<s></s>NN</div><div class="bn">bench</div></div><div class="bars flip"><i></i><i></i><i></i></div></header>
+<main>
+  <h1>Start here</h1>
+  <p class="lead">You have a TT°NN_alpha pedal and a Desktop Dev Kit on the table. This page gets the app onto your Mac and a first sound out of each of them.</p>
+
+  <div class="well" id="onPhone" hidden>
+    <p><b>You are on your phone.</b> The app runs on a Mac, so open this page there:</p>
+    <p class="addr" id="addr">tt0nn.github.io/ttnn-start</p>
+    <button class="go dark" id="share" hidden>Send this page to my Mac<small>AirDrop, Messages or Mail</small></button>
+    <p style="margin:0">Keep this page open on the phone: the steps below are handy to read while your hands are busy.</p>
+  </div>
+
+  <section class="card" id="get">
+    <h2><span class="n">1</span>Get the app</h2>
+    <p id="autoNote" hidden><b>Your download is starting by itself.</b> If nothing happens, press the button.</p>
+    <a class="go" id="dl" href="https://github.com/tt0nn/ttnn-start/releases/download/bench-v1.6.3/TTNN_bench_v1.6.3.zip">Download TT°NN bench<small>version 1.6.3 · Mac with Apple silicon · 106 MB</small></a>
+    <ol>
+      <li>Open your <b>Downloads</b> folder. If you see a zip file, double-click it.</li>
+      <li>Open the folder <b>TT°NN_bench_v1.6.3</b> and drag <b>TT°NN bench 1.6.3</b> into <b>Applications</b>.</li>
+    </ol>
+    <p class="cap">You need a Mac with Apple silicon and macOS 12 or newer. All 17 builds for both devices are already inside the app.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n t">2</span>Open it the first time</h2>
+    <ol>
+      <li>Double-click the app. Your Mac will say it cannot open it. That is expected: we are a small shop and the app does not carry an Apple developer seal.</li>
+      <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down to the line about TT°NN bench and press <span class="btn">Open Anyway</span>. Enter your Mac password.</li>
+      <li>You only do this once. From now on it opens like any other app.</li>
+    </ol>
+    <div class="shot"><img src="img/panel.jpg" alt="The TT°NN bench window with a pedal connected: the pedal is drawn with its six knobs, four toggles and two footswitches, beside a description of the selected knob." width="1500" height="900" loading="lazy"></div>
+    <p class="cap">The app with a pedal connected. The drawing follows the real knobs, switches and lights.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n r">3</span>Wake up each Daisy, once</h2>
+    <p>The small yellow board in each device is the Daisy Seed. It has two tiny buttons, <span class="key">BOOT</span> and <span class="key">RESET</span>. Each Seed needs a small starter program the first time. Do this once for the pedal and once for the Dev Kit.</p>
+    <ol>
+      <li>In the app, pick any build for that device from the list on the left and open the <b>Flash</b> tab. Open the card <b>Install the Daisy bootloader</b>.</li>
+      <li>Plug a USB cable into the <b>Seed's own USB port</b>, the small socket on the yellow board.</li>
+      <li>Hold <span class="key">BOOT</span>, press and release <span class="key">RESET</span>, then let go of <span class="key">BOOT</span>.</li>
+      <li>Press <span class="btn">Install bootloader</span>. From now on the Seed's light pulses for two seconds after every <span class="key">RESET</span>. That pulse means it is ready for a build.</li>
+    </ol>
+    <div class="tip">Use a USB cable that carries data. Many cables only charge, and the Mac will not see the device through them.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>Load your first build</h2>
+    <div class="two">
+      <div class="dev"><h3>TT°NN_alpha pedal</h3><p>Cable in the <b>Seed's own USB port</b>. Start with <b>Hardware-Test</b>, under the <i>tests</i> filter: it checks every knob, toggle, footswitch, light and jack.</p></div>
+      <div class="dev"><h3>Desktop Dev Kit</h3><p>Cable in the USB-C socket marked <b>J7</b>. Start with <b>TS-1</b>: its panel lights and shows every control.</p></div>
+    </div>
+    <ol style="margin-top:14px">
+      <li>Choose the build in the list and open <b>Flash</b>.</li>
+      <li>Press the big orange <span class="btn o">Flash</span> button.</li>
+      <li>Press and release <span class="key">RESET</span> on the Seed. Do not hold BOOT this time.</li>
+      <li>The app loads the build, checks it and reconnects by itself.</li>
+      <li>Open <b>Panel</b>, press <span class="btn">connect</span>, and turn a knob. You should see it move on screen.</li>
+    </ol>
+    <div class="shot" style="max-width:520px"><img src="img/flashcard.jpg" alt="The Flash tab: three numbered steps and a large orange Flash button." width="1100" height="860" loading="lazy"></div>
+    <p class="cap">The Flash tab walks you through the same steps.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n a">5</span>Play, and write down what you hear</h2>
+    <p>Every build has its own quick start under the <b>Manual</b> tab, and a place for your notes under <b>Notes</b>. Each note remembers where the knobs stood, so we can find your sound again.</p>
+    <div class="shot"><img src="img/notes.jpg" alt="The Notes tab: a note with small dials showing the knob positions logged with it." width="1500" height="405" loading="lazy"></div>
+    <p>The full guide covers the window, notes, sharing your notes with us, every build in the app, and what to do if something does not work.</p>
+    <a class="go dark" href="quick-start.pdf">Open the quick-start guide<small>PDF · 5 pages</small></a>
+  </section>
+
+  <footer>TT°NN bench 1.6.3</footer>
+</main>
+<script src="start.js"></script>
+</body>
+</html>
