@@ -1,2 +1,2 @@
 # ttnn-start
-bench instal test
+bench install test
